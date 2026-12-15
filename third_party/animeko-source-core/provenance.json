@@ -1,0 +1,28 @@
+{
+  "upstream": "https://github.com/open-ani/animeko",
+  "revision": "5bc9006ba4aea2b4ebc9e25899755bc51153fdc0",
+  "license": "AGPL-3.0-only",
+  "inputs": {
+    "app/shared/app-data/src/commonMain/kotlin/domain/mediasource/StringMatcher.kt": "f9351cb1f8b6f936ba26c3f54e37a57e88be3b2a1d660f6aa286d93b745d669c",
+    "app/shared/app-data/src/commonMain/kotlin/domain/mediasource/MediaListFilters.kt": "bc99876100753eca241fcfde4a08db1fffa94c817848a266a6414949afca8ec2",
+    "app/shared/app-data/src/commonMain/kotlin/domain/mediasource/MediaSourceEngineHelpers.kt": "18921320b44ca33552065201a0bc495370957c8d5ab39ec485a2d04d0b0c37be",
+    "utils/platform/src/commonMain/kotlin/Strings.kt": "72eea5e2f925cd1deb531521ee22fe4ea8e666ae2f54a1164fb0035de8a9997f",
+    "app/shared/app-data/src/commonMain/kotlin/domain/mediasource/KeywordSearchChain.kt": "1b27fbae058b4cf14ccc7c34bb2fa97b2211b0e65ac7c9614edb35567df11eaf",
+    "datasource/api/src/commonMain/kotlin/EpisodeSort.kt": "000fce2ea8a830388c06e8e5adcf694932b7a8f4e2ef8f144fb960f0dc521e97",
+    "datasource/api/src/commonMain/kotlin/EpisodeType.kt": "7f439caf671241e73409ce93c712a79e3aaba3d29ccafce0810e8e45bf826d74",
+    "app/shared/app-data/src/commonMain/kotlin/domain/mediasource/web/format/SelectorChannelFormat.kt": "7c7b689b65f3bbe16ab29ae28ced476c9b8aaba1dcf5a8dcac65fe6958062af2",
+    "app/shared/app-data/src/commonMain/kotlin/domain/mediasource/web/WebSearchSubjectInfo.kt": "5dab1ebf5cdf57c8aa159430f1d09ca992e0da8ee24c708f5e6205c2ca145942",
+    "app/shared/app-data/src/commonMain/kotlin/domain/media/fetch/FallbackSearchKeywords.kt": "bc8a849eec2fc108aed17d672b6b1ece7009012e169f9c4c7e27aced73245fe0"
+  },
+  "outputs": {
+    "app/src/main/kotlin/me/him188/ani/app/domain/mediasource/StringMatcher.kt": "8e9a2cf9088de9e00865c066f3291276bb2ab418dbf14265b1aea7dc38fccd38",
+    "app/src/main/kotlin/me/him188/ani/app/domain/mediasource/MediaListFilters.kt": "63ba7de9720a57e84bca5c4bb303bcf3e4853b531deb54a8896eb90ec9b90e05",
+    "app/src/main/kotlin/me/him188/ani/app/domain/mediasource/MediaSourceEngineHelpers.kt": "c9ef47e9c5c859bd1ba778ee6cc9b83fe8093c4ad612e243d8afb6182c5f3766",
+    "app/src/main/kotlin/me/him188/ani/utils/platform/Strings.kt": "0f144a5280f860be4d308d49b551b381bd5fa259f8dcf4d99800eecefb09fc0a",
+    "app/src/main/kotlin/me/him188/ani/app/domain/mediasource/BlockingKeywordSearchChain.kt": "3ca7292c4dd7f46ca2118057f0156cb1400dcb7fd44a9577f5d774f42b2bd932",
+    "app/src/main/kotlin/me/him188/ani/datasources/api/EpisodeSort.kt": "90238f8362dfd269f0b70b164f6d4ef7691d2a191d3edae21fcf9c377a2eaaf9",
+    "app/src/main/kotlin/me/him188/ani/datasources/api/EpisodeType.kt": "a0051b772fdbb3068fcd94ca318b82673e102b628215c74da09a881b9d7a5e9c",
+    "app/src/main/kotlin/me/him188/ani/app/domain/mediasource/UpstreamEpisodeParsing.kt": "413fade5e2ff2497dc6691d0b26407f49baa6a40c630828dc79406cdca805d38",
+    "app/src/main/kotlin/me/him188/ani/app/domain/media/fetch/FallbackSearchKeywords.kt": "06ca78917a3e518646045b724318ac47891be1a1c6fac851a0c5023466580491"
+  }
+}

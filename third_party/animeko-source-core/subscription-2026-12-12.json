@@ -1,0 +1,18 @@
+{
+  "url": "https://sub.creamycake.org/v1/css1.json",
+  "retrieved_date": "2026-12-12",
+  "source_count": 25,
+  "raw_sha256": "ac1634b37640f7c46a8accb9b2341bf4d498771d36e7ea11ac59e91b069f9748",
+  "canonical_sha256": "51fe6420a3bb70e62e2aee8647b854dea981666be57c31fa32fe23902a08fe71",
+  "added": [
+    "ciyuan-fangzhou",
+    "mifun",
+    "aniwatch"
+  ],
+  "changed": [
+    "girigiri-ai-dongman",
+    "dida-yingshi",
+    "lumanman"
+  ],
+  "policy": "Pinned reviewed snapshot; remote subscriptions cannot expand the fixed allowlist automatically."
+}

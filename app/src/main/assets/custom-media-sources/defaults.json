@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 2,
+  "mediaSources": [
+    {
+      "id": "dm84",
+      "factoryId": "web-selector",
+      "version": 2,
+      "arguments": {
+        "name": "动漫巴士（DM84）",
+        "description": "动漫巴士站内搜索与选集",
+        "iconUrl": "",
+        "searchConfig": {
+          "searchUrl": "https://dm84.vip/s----------.html?wd={keyword}",
+          "searchUseOnlyFirstWord": false,
+          "subjectFormatId": "a",
+          "selectorSubjectFormatA": {
+            "selectLists": ".v_list .item a.title[href^='/v/']",
+            "preferShorterName": true
+          },
+          "channelFormatId": "index-grouped",
+          "selectorChannelFormatFlattened": {
+            "selectChannelNames": ".play_from > li",
+            "matchChannelName": "^(?<ch>.+)$",
+            "selectEpisodeLists": "#play_list > ul.play_list",
+            "selectEpisodesFromList": "li > a[href^='/p/']",
+            "selectEpisodeLinksFromList": "",
+            "matchEpisodeSortFromName": "^(?:第\\s*)?(?<ep>[0-9]+(?:\\.[0-9]+)?)\\s*(?:集|话|話)?$"
+          },
+          "filterByEpisodeSort": true,
+          "selectMedia": {
+            "distinguishSubjectName": true,
+            "distinguishChannelName": true
+          },
+          "matchVideo": {
+            "enableNestedUrl": false,
+            "matchNestedUrl": "$^",
+            "matchVideoUrl": "^https://[^?#]+\\.(mp4|m3u8)(?:[?#].*)?$",
+            "cookies": "",
+            "addHeadersToVideo": {
+              "referer": "https://hhjx.hhplayer.com/"
+            }
+          }
+        }
+      }
+    }
+  ]
+}

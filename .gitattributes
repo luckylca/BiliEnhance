@@ -1,0 +1,8 @@
+* text=auto eol=lf
+*.bat text eol=crlf
+*.jar binary
+*.png binary
+*.webp binary
+# Upstream whitespace is part of the reproducible import.
+app/src/main/kotlin/me/him188/ani/** text eol=lf -whitespace
+third_party/animeko-source-core/** text eol=lf

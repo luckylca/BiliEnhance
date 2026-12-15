@@ -1,0 +1,60 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.INTERNET" />
+    <queries>
+        <package android:name="tv.danmaku.bili" />
+        <provider android:authorities="dev.codex.bilicachefix.catalog" />
+    </queries>
+    <application
+        android:allowBackup="false"
+        android:usesCleartextTraffic="true"
+        android:label="@string/app_name"
+        android:theme="@android:style/Theme.Material.Light.NoActionBar">
+        <activity
+            android:name=".MainActivity"
+            android:launchMode="singleTop"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <activity
+            android:name=".CatalogBootstrapActivity"
+            android:exported="true"
+            android:process=":catalog"
+            android:theme="@android:style/Theme.NoDisplay"
+            android:excludeFromRecents="true" />
+        <activity
+            android:name=".data.media.CatalogWatchActivity"
+            android:exported="true"
+            android:process=":catalog"
+            android:theme="@android:style/Theme.Material.NoActionBar" />
+        <provider
+            android:name=".SettingsProvider"
+            android:authorities="dev.codex.bilicachefix.settings"
+            android:exported="true"
+            android:grantUriPermissions="false" />
+        <provider
+            android:name=".data.catalog.CatalogProvider"
+            android:authorities="dev.codex.bilicachefix.catalog"
+            android:exported="true"
+            android:process=":catalog"
+            android:grantUriPermissions="false" />
+        <service
+            android:name=".data.media.CatalogEngineService"
+            android:exported="true"
+            android:process=":catalog"
+            android:stopWithTask="false" />
+        <service
+            android:name=".CatalogProxyLeaseService"
+            android:exported="true"
+            android:process=":catalog"
+            android:stopWithTask="false" />
+        <meta-data android:name="xposedmodule" android:value="true" />
+        <meta-data
+            android:name="xposeddescription"
+            android:value="为哔哩哔哩增强离线缓存、番剧搜索、多源播放和弹幕体验。" />
+        <meta-data android:name="xposedminversion" android:value="82" />
+        <meta-data android:name="xposedscope" android:resource="@array/xposed_scope" />
+    </application>
+</manifest>
