@@ -1,0 +1,95 @@
+name: Publish Android release
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: android-release
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Prepare Android SDK
+        run: sdkmanager 'platforms;android-36' 'build-tools;36.0.0'
+      - name: Run JVM tests and build unsigned APK
+        run: ./gradlew --no-daemon --console=plain :app:testDebugUnitTest :app:assembleRelease
+      - name: Check package and collect release notes
+        run: |
+          set -euo pipefail
+          mkdir output
+          cd app/build/outputs/apk/release
+          jq -e '.applicationId == "io.github.luckylca.bilienhance" and .variantName == "release" and (.elements | length == 1)' output-metadata.json
+          version=$(jq -r '.elements[0].versionName' output-metadata.json)
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          test "$(unzip -p app-release-unsigned.apk assets/xposed_init)" = io.github.luckylca.bilienhance.HookEntry
+          cp app-release-unsigned.apk "$GITHUB_WORKSPACE/output/"
+          cd "$GITHUB_WORKSPACE"
+          cp "docs/releases/$version.md" output/notes.md
+          echo "$version" > output/version.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: unsigned-release
+          path: output/
+          retention-days: 1
+          compression-level: 0
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: release
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: unsigned-release
+      - name: Check version and publication target
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          version=$(cat version.txt)
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          test "$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)" = "$GITHUB_SHA"
+          test -z "$(gh api "repos/$GITHUB_REPOSITORY/git/matching-refs/tags/v$version" --jq ".[] | select(.ref == \"refs/tags/v$version\") | .ref")"
+          echo "TAG=v$version" >> "$GITHUB_ENV"
+          echo "APK=BiliEnhance-v$version.apk" >> "$GITHUB_ENV"
+          test -x "$ANDROID_HOME/build-tools/36.0.0/apksigner" || sdkmanager 'build-tools;36.0.0'
+      - name: Sign APK and verify certificate
+        env:
+          KEYSTORE_B64: ${{ secrets.RELEASE_KEYSTORE_BASE64 }}
+          SIGNING_PASSWORD: ${{ secrets.RELEASE_STORE_PASSWORD }}
+        run: |
+          set -euo pipefail
+          umask 077
+          key=$(mktemp)
+          trap 'rm -f "$key"' EXIT
+          printf '%s' "$KEYSTORE_B64" | base64 --decode > "$key"
+          tools="$ANDROID_HOME/build-tools/36.0.0"
+          "$tools/apksigner" sign --ks "$key" --ks-type PKCS12 --ks-key-alias bilienhance \
+            --ks-pass env:SIGNING_PASSWORD --key-pass env:SIGNING_PASSWORD \
+            --out "$APK" app-release-unsigned.apk
+          "$tools/apksigner" verify --verbose --print-certs "$APK" | tee certificate.txt
+          grep -Fx 'Signer #1 certificate SHA-256 digest: a12806b7a9dee710260568e9444497247890d9abf9018c92a15ea814e80feb16' certificate.txt
+          sha256sum "$APK" | tee "$APK.sha256"
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$TAG" "$APK" "$APK.sha256" --repo "$GITHUB_REPOSITORY" \
+            --target "$GITHUB_SHA" --title "BiliEnhance $TAG" --notes-file notes.md --latest

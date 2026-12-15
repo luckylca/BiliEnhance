@@ -9,15 +9,15 @@ repositories {
 }
 
 android {
-    namespace = "dev.codex.bilicachefix"
+    namespace = "io.github.luckylca.bilienhance"
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "dev.codex.bilicachefix"
+        applicationId = "io.github.luckylca.bilienhance"
         minSdk = 26
         targetSdk = 35
-        versionCode = 589
-        versionName = "1.579"
+        versionCode = 1
+        versionName = "0.1.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 

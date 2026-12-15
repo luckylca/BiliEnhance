@@ -2,7 +2,7 @@
     <uses-permission android:name="android.permission.INTERNET" />
     <queries>
         <package android:name="tv.danmaku.bili" />
-        <provider android:authorities="dev.codex.bilicachefix.catalog" />
+        <provider android:authorities="io.github.luckylca.bilienhance.catalog" />
     </queries>
     <application
         android:allowBackup="false"
@@ -31,12 +31,12 @@
             android:theme="@android:style/Theme.Material.NoActionBar" />
         <provider
             android:name=".SettingsProvider"
-            android:authorities="dev.codex.bilicachefix.settings"
+            android:authorities="io.github.luckylca.bilienhance.settings"
             android:exported="true"
             android:grantUriPermissions="false" />
         <provider
             android:name=".data.catalog.CatalogProvider"
-            android:authorities="dev.codex.bilicachefix.catalog"
+            android:authorities="io.github.luckylca.bilienhance.catalog"
             android:exported="true"
             android:process=":catalog"
             android:grantUriPermissions="false" />

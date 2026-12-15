@@ -6,7 +6,7 @@
 
 [![Android](https://img.shields.io/badge/Android-8.0%2B-3DDC84)](#兼容性) [![LSPosed](https://img.shields.io/badge/LSPosed-API%2082%2B-5261AB)](#安装与启用) [![Bilibili](https://img.shields.io/badge/哔哩哔哩-8.98.0-FB7299)](#兼容性) [![License](https://img.shields.io/badge/License-AGPL--3.0-2563EB)](LICENSE)
 
-[安装与启用](#安装与启用) · [使用指南](#使用指南) · [从源码构建](#从源码构建) · [反馈问题](https://github.com/luckylca/BiliEnhance/issues)
+[下载最新版](https://github.com/luckylca/BiliEnhance/releases/latest) · [安装与启用](#安装与启用) · [使用指南](#使用指南) · [从源码构建](#从源码构建) · [反馈问题](https://github.com/luckylca/BiliEnhance/issues)
 
 </div>
 
@@ -31,12 +31,12 @@ BiliEnhance 是一个独立的 LSPosed 模块，面向哔哩哔哩 Android 客�
 
 ## 安装与启用
 
-1. 按下方的[构建说明](#从源码构建)生成 APK，安装到运行哔哩哔哩的设备上。
+1. 从 [Releases](https://github.com/luckylca/BiliEnhance/releases/latest) 的 Assets 下载并安装 `BiliEnhance-v版本号.apk`。
 2. 在 LSPosed 管理器中启用 **BiliEnhance**，作用域仅勾选 **哔哩哔哩**（`tv.danmaku.bili`）。
 3. 打开一次 BiliEnhance，确认模块设置可以正常显示。按需调整缓存并发数或配置弹幕源。
 4. 强行停止哔哩哔哩，再重新打开。更新模块或更改缓存增强开关后也请执行这一步。
 
-从旧版 BiliCacheFix 升级时，应用 ID 仍为 `dev.codex.bilicachefix`。覆盖安装需要相同的签名。自行构建的调试包通常使用本机密钥，请在卸载旧版前确认本机数据已妥善保存。
+> **旧版用户请先停用旧模块。** 从 `0.1.0` 起，应用 ID 改为 `io.github.luckylca.bilienhance`。新旧包可以共存，请只启用其中一个。旧版的设置、收藏和缓存不会自动迁移，请保留需要的旧数据。调试包与正式包签名不同，无法直接相互覆盖。
 
 ## 使用指南
 
@@ -75,6 +75,8 @@ Windows PowerShell 下在工程根目录运行
 - 单元测试报告位于 `app/build/reports/tests/testDebugUnitTest/index.html`。真机播放和 LSPosed 加载需要另行验证。
 
 提交 [Issue](https://github.com/luckylca/BiliEnhance/issues) 时，请附上系统、模块和哔哩哔哩版本，以及复现步骤、预期行为和实际结果。请先移除账号信息、设备序列号、密钥、Cookie 和带签名的媒体链接。
+
+正式版通过 [GitHub Actions 发版流程](docs/releasing.md) 构建并签名。
 
 ## 开源许可与致谢
 
